@@ -1,0 +1,349 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Registered student or administrator account profile.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "role": { "type": "string", "enum": ["student", "admin"] },
+        "academicProgram": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "selectedYear": { "type": "integer" },
+        "profileImage": { "type": "string", "maxLength": 500 },
+        "accountStatus": { "type": "string", "enum": ["active", "suspended"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "email", "role", "academicProgram", "selectedYear", "accountStatus", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted administrator role registry.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "grantedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedBy", "createdAt"]
+    },
+    "Program": {
+      "title": "Program",
+      "description": "Academic degree program managed by administrators.",
+      "type": "object",
+      "properties": {
+        "programId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "programCode": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "programName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "programDescription": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["active", "inactive"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["programId", "programCode", "programName", "programDescription", "status", "createdAt", "updatedAt"]
+    },
+    "AcademicYear": {
+      "title": "AcademicYear",
+      "description": "Academic year level (1st through 4th Year) under a program.",
+      "type": "object",
+      "properties": {
+        "yearId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "programId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "yearNumber": { "type": "integer" },
+        "yearTitle": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "subtitle": { "type": "string", "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 1500 },
+        "displayOrder": { "type": "integer" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["yearId", "programId", "yearNumber", "yearTitle", "subtitle", "description", "displayOrder", "createdAt", "updatedAt"]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "College subject assigned to an academic program and year.",
+      "type": "object",
+      "properties": {
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "programId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "yearId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "yearNumber": { "type": "integer" },
+        "subjectCode": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "subjectName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 3000 },
+        "objectives": { "type": "array" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "isSampleDemo": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["published", "draft"] },
+        "displayOrder": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["subjectId", "programId", "yearId", "yearNumber", "subjectCode", "subjectName", "description", "objectives", "isSampleDemo", "status", "displayOrder", "createdAt", "updatedAt"]
+    },
+    "Chapter": {
+      "title": "Chapter",
+      "description": "Course outline chapter within a subject.",
+      "type": "object",
+      "properties": {
+        "chapterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "chapterTitle": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "chapterDescription": { "type": "string", "maxLength": 1500 },
+        "displayOrder": { "type": "integer" },
+        "status": { "type": "string", "enum": ["published", "draft"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["chapterId", "subjectId", "chapterTitle", "chapterDescription", "displayOrder", "status", "createdAt", "updatedAt"]
+    },
+    "Lesson": {
+      "title": "Lesson",
+      "description": "Structured educational lesson with objectives, content, examples, code, and references.",
+      "type": "object",
+      "properties": {
+        "lessonId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "chapterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "yearNumber": { "type": "integer" },
+        "lessonType": { "type": "string", "enum": ["lecture", "lab", "problem_set", "reading"] },
+        "lessonTitle": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "lessonDescription": { "type": "string", "maxLength": 2000 },
+        "learningObjectives": { "type": "array" },
+        "lessonContent": { "type": "string", "maxLength": 45000 },
+        "importantTerms": { "type": "array" },
+        "examples": { "type": "string", "maxLength": 15000 },
+        "codeSnippet": { "type": "string", "maxLength": 10000 },
+        "formulas": { "type": "string", "maxLength": 5000 },
+        "practiceExercises": { "type": "array" },
+        "references": { "type": "array" },
+        "videoUrl": { "type": "string", "maxLength": 500 },
+        "diagramCaption": { "type": "string", "maxLength": 500 },
+        "displayOrder": { "type": "integer" },
+        "isSampleDemo": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["published", "draft", "pending_review"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["lessonId", "subjectId", "chapterId", "yearNumber", "lessonType", "lessonTitle", "lessonDescription", "learningObjectives", "lessonContent", "importantTerms", "examples", "practiceExercises", "references", "displayOrder", "isSampleDemo", "status", "createdAt", "updatedAt"]
+    },
+    "LearningResource": {
+      "title": "LearningResource",
+      "description": "Uploaded or linked study guide, presentation, document, image, or video.",
+      "type": "object",
+      "properties": {
+        "resourceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lessonId": { "type": "string", "maxLength": 128 },
+        "yearNumber": { "type": "integer" },
+        "resourceName": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "resourceDescription": { "type": "string", "maxLength": 2000 },
+        "resourceType": { "type": "string", "enum": ["pdf", "docx", "pptx", "txt", "image", "video", "link", "guide", "reviewer", "exercise"] },
+        "fileUrl": { "type": "string", "minLength": 1, "maxLength": 800 },
+        "fileName": { "type": "string", "maxLength": 255 },
+        "mimeType": { "type": "string", "maxLength": 120 },
+        "fileSize": { "type": "integer" },
+        "uploadedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uploadedByName": { "type": "string", "maxLength": 120 },
+        "approvalStatus": { "type": "string", "enum": ["approved", "pending", "rejected"] },
+        "isSampleDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["resourceId", "subjectId", "yearNumber", "resourceName", "resourceDescription", "resourceType", "fileUrl", "fileSize", "uploadedBy", "uploadedByName", "approvalStatus", "isSampleDemo", "createdAt", "updatedAt"]
+    },
+    "StudentProgress": {
+      "title": "StudentProgress",
+      "description": "Per-student lesson opening and manual completion status.",
+      "type": "object",
+      "properties": {
+        "progressId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lessonId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "yearNumber": { "type": "integer" },
+        "lessonTitle": { "type": "string", "maxLength": 200 },
+        "subjectName": { "type": "string", "maxLength": 160 },
+        "completionStatus": { "type": "string", "enum": ["not_started", "in_progress", "completed"] },
+        "progressPercentage": { "type": "integer" },
+        "lastAccessed": { "type": "string", "format": "date-time" },
+        "completedAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["progressId", "studentId", "lessonId", "subjectId", "yearNumber", "lessonTitle", "subjectName", "completionStatus", "progressPercentage", "lastAccessed", "updatedAt"]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Stored student quiz attempt, submitted answers, and calculated score.",
+      "type": "object",
+      "properties": {
+        "attemptId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "maxLength": 128 },
+        "lessonId": { "type": "string", "maxLength": 128 },
+        "quizId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "topicTitle": { "type": "string", "minLength": 1, "maxLength": 220 },
+        "difficulty": { "type": "string", "enum": ["Easy", "Medium", "Hard"] },
+        "questionType": { "type": "string", "maxLength": 64 },
+        "score": { "type": "integer" },
+        "totalQuestions": { "type": "integer" },
+        "percentage": { "type": "number" },
+        "questionsSnapshot": { "type": "array" },
+        "answers": { "type": "array" },
+        "completedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["attemptId", "studentId", "quizId", "topicTitle", "difficulty", "questionType", "score", "totalQuestions", "percentage", "questionsSnapshot", "answers", "completedAt"]
+    },
+    "SavedReviewer": {
+      "title": "SavedReviewer",
+      "description": "AI-generated or student-edited study reviewer saved to a personal library.",
+      "type": "object",
+      "properties": {
+        "reviewerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 220 },
+        "sourceLesson": { "type": "string", "maxLength": 220 },
+        "sourceLessonId": { "type": "string", "maxLength": 128 },
+        "reviewerType": { "type": "string", "maxLength": 80 },
+        "difficulty": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"] },
+        "generatedContent": { "type": "string", "maxLength": 45000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reviewerId", "studentId", "title", "sourceLesson", "reviewerType", "difficulty", "generatedContent", "createdAt", "updatedAt"]
+    },
+    "FlashcardSet": {
+      "title": "FlashcardSet",
+      "description": "Saved flashcard deck with per-card mastery status.",
+      "type": "object",
+      "properties": {
+        "flashcardSetId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 220 },
+        "sourceLesson": { "type": "string", "maxLength": 220 },
+        "sourceLessonId": { "type": "string", "maxLength": 128 },
+        "cards": { "type": "array" },
+        "knownCount": { "type": "integer" },
+        "needsReviewCount": { "type": "integer" },
+        "reviewedTotal": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["flashcardSetId", "studentId", "title", "sourceLesson", "cards", "knownCount", "needsReviewCount", "reviewedTotal", "createdAt", "updatedAt"]
+    },
+    "Bookmark": {
+      "title": "Bookmark",
+      "description": "Student bookmark referencing a lesson, subject, resource, reviewer, or flashcard set.",
+      "type": "object",
+      "properties": {
+        "bookmarkId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "contentType": { "type": "string", "enum": ["lesson", "subject", "resource", "reviewer", "flashcard_set"] },
+        "contentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 220 },
+        "subtitle": { "type": "string", "maxLength": 220 },
+        "yearNumber": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookmarkId", "studentId", "contentType", "contentId", "title", "createdAt"]
+    },
+    "AiChatConversation": {
+      "title": "AiChatConversation",
+      "description": "Persistent Gemini AI Tutor conversation history for a student.",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "conversationTitle": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "lessonId": { "type": "string", "maxLength": 128 },
+        "lessonTitle": { "type": "string", "maxLength": 200 },
+        "messages": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["conversationId", "studentId", "conversationTitle", "messages", "createdAt", "updatedAt"]
+    },
+    "AiGeneratedContent": {
+      "title": "AiGeneratedContent",
+      "description": "Audit log of AI generation requests and model metadata.",
+      "type": "object",
+      "properties": {
+        "contentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "contentType": { "type": "string", "enum": ["tutor", "reviewer", "quiz", "flashcards", "document_analysis"] },
+        "sourceId": { "type": "string", "maxLength": 128 },
+        "sourceTitle": { "type": "string", "maxLength": 220 },
+        "generatedSummary": { "type": "string", "maxLength": 4000 },
+        "modelInformation": { "type": "string", "maxLength": 100 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["contentId", "studentId", "contentType", "sourceTitle", "modelInformation", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Student and administrator user profiles with PII isolated to owner and admin."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Authoritative administrator lookup registry for RBAC rules."
+    },
+    "/programs/{programId}": {
+      "schema": { "$ref": "#/entities/Program" },
+      "description": "Academic degree programs (e.g., BS Computer Engineering)."
+    },
+    "/academicYears/{yearId}": {
+      "schema": { "$ref": "#/entities/AcademicYear" },
+      "description": "Four academic year definitions (1st Year through 4th Year)."
+    },
+    "/subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/Subject" },
+      "description": "Subjects grouped under academic years and accessible across all years."
+    },
+    "/chapters/{chapterId}": {
+      "schema": { "$ref": "#/entities/Chapter" },
+      "description": "Ordered course chapters belonging to subjects."
+    },
+    "/lessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/Lesson" },
+      "description": "Rich educational lesson content, objectives, formulas, code, and exercises."
+    },
+    "/learningResources/{resourceId}": {
+      "schema": { "$ref": "#/entities/LearningResource" },
+      "description": "Official and submitted learning resources with approval status."
+    },
+    "/studentProgress/{progressId}": {
+      "schema": { "$ref": "#/entities/StudentProgress" },
+      "description": "Per-student lesson opening and manual completion progress records."
+    },
+    "/quizAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "Per-student quiz submissions, scores, and explanations."
+    },
+    "/savedReviewers/{reviewerId}": {
+      "schema": { "$ref": "#/entities/SavedReviewer" },
+      "description": "Student-saved study reviewers generated via Gemini or edited manually."
+    },
+    "/flashcardSets/{flashcardSetId}": {
+      "schema": { "$ref": "#/entities/FlashcardSet" },
+      "description": "Student flashcard decks and per-card study mastery counts."
+    },
+    "/bookmarks/{bookmarkId}": {
+      "schema": { "$ref": "#/entities/Bookmark" },
+      "description": "Personal student bookmarks across lessons, subjects, resources, reviewers, and flashcards."
+    },
+    "/aiChatHistory/{conversationId}": {
+      "schema": { "$ref": "#/entities/AiChatConversation" },
+      "description": "Saved Gemini AI Tutor multi-turn chat sessions per student."
+    },
+    "/aiGeneratedContent/{contentId}": {
+      "schema": { "$ref": "#/entities/AiGeneratedContent" },
+      "description": "AI generation activity logs tied to each student."
+    }
+  }
+}

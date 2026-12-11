@@ -1,0 +1,6 @@
+{
+  "name": "EDUVAULT AI",
+  "description": "Your College Learning Library. One Platform. Four Years of Learning.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
